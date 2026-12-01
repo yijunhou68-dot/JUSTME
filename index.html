@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="portfolio-version" content="v10-root-assets">
+<meta name="portfolio-version" content="v12-admissions-agent">
 <meta name="theme-color" content="#F5F6F8">
 <meta name="description" content="侯易君 Jasmine 的个人作品集。中山大学历史学本科生，关注 AI 产品、用户研究与数据运营。">
 <title>侯易君 Jasmine · Portfolio</title>
@@ -372,6 +372,49 @@ button:active:not(.pocket,.tab),.contact-action:active { scale: .97; }
   .sheet,.board { box-shadow: none; }
   .reader-scroll { -webkit-overflow-scrolling: touch; }
 }
+.bubble-materials { display: grid; gap: 12px; }
+.bubble-panel { border: 1px solid #d7e0e9; background: #ffffffb5; border-radius: 14px; scroll-margin-top: 16px; }
+.bubble-panel > summary { padding: 14px 16px; cursor: pointer; font-weight: 700; border-radius: inherit; }
+.bubble-panel[open] > summary { border-bottom: 1px solid #d7e0e9; border-radius: 14px 14px 0 0; }
+.bubble-panel-body { padding: 12px; }
+.bubble-panel-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.bubble-panel-tools p { font-size: .875rem; }
+.bubble-demo-frame, .bubble-prd-frame { width: 100%; display: block; border: 1px solid #e1e2eb; border-radius: 9px; }
+.bubble-loading { color: #4b576c; font-size: .875rem; }
+.bubble-demo-frame { height: 660px; height: clamp(660px, 88dvh, 820px); background: #f7f5fa; }
+.bubble-prd-frame { height: 590px; height: clamp(480px, 78dvh, 710px); background: white; }
+@media (max-width: 650px) {
+  .bubble-panel-body { padding: 6px; }
+  .bubble-panel-tools { padding: 0 4px; }
+  .bubble-demo-frame { height: clamp(570px, 76dvh, 700px); }
+  .bubble-prd-frame { height: clamp(450px, 74dvh, 660px); }
+}
+.agent-case .project-lede { margin-bottom: 10px; }
+.agent-case .project-part { scroll-margin-top: 18px; }
+.agent-section > p { max-width: 75ch; }
+.agent-case .agent-wide { margin-top: 12px; }
+.agent-case .agent-wide img { max-height: 450px; background: #f6f8f9; }
+.agent-case .agent-decision { width: min(100%, 680px); }
+.agent-case .agent-decision img { max-height: 510px; }
+.agent-case .evidence-grid { gap: 16px 20px; }
+.agent-case .evidence-grid .fig img { aspect-ratio: 5 / 3; max-height: 265px; }
+.agent-models { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 12px 0; }
+.agent-models div, .agent-detail { border: 1px solid #dce0eb; border-radius: 10px; background: #fff9; }
+.agent-models div { padding: 11px 13px; }
+.agent-models dt { font-weight: 750; }
+.agent-models dd { margin: 5px 0 0; color: var(--soft); font-size: .875rem; }
+.agent-case code { overflow-wrap: anywhere; font-size: .92em; }
+.agent-detail { padding: 10px 13px; margin-top: 8px; }
+.agent-detail summary { cursor: pointer; font-weight: 700; }
+.agent-detail p { margin: 8px 0 0; }
+.agent-validation { color: var(--soft); font-size: .875rem; }
+.agent-tab { font-size: 11px; letter-spacing: -.02em; }
+@media (max-width: 650px) {
+  .agent-models { grid-template-columns: minmax(0,1fr); }
+  .agent-case .agent-wide img { max-height: 320px; }
+  .agent-case .evidence-grid { grid-template-columns: minmax(0,1fr); }
+  .agent-case .evidence-grid .fig img { aspect-ratio: auto; max-height: 235px; }
+}
 </style>
 </head>
 <body>
@@ -457,34 +500,6 @@ const imageSizes = {
     2400,
     3600
   ],
-  "p4-01.png": [
-    778,
-    435
-  ],
-  "p4-02.png": [
-    1013,
-    565
-  ],
-  "p4-03.jpg": [
-    2400,
-    1350
-  ],
-  "p3-01.jpg": [
-    2400,
-    1350
-  ],
-  "p3-03.jpg": [
-    2400,
-    1350
-  ],
-  "p11-01.jpg": [
-    1985,
-    2599
-  ],
-  "p11-02.jpg": [
-    2307,
-    1261
-  ],
   "contact-wechat.png": [
     700,
     725
@@ -504,14 +519,6 @@ const imageSizes = {
   "danmei-competition.jpg": [
     1124,
     796
-  ],
-  "loreal-concept.jpg": [
-    1224,
-    679
-  ],
-  "forest-strategy.jpg": [
-    1438,
-    770
   ],
   "star-competitor-excerpt.png": [
     2134,
@@ -556,6 +563,38 @@ const imageSizes = {
   "light-poster.png": [
     582,
     822
+  ],
+  "advisor-architecture.png": [
+    2880,
+    1664
+  ],
+  "advisor-decision.png": [
+    2880,
+    2400
+  ],
+  "advisor-trace.png": [
+    1760,
+    1524
+  ],
+  "advisor-recompute.png": [
+    2880,
+    2000
+  ],
+  "advisor-confirm.png": [
+    2880,
+    2000
+  ],
+  "advisor-outline.png": [
+    2880,
+    2000
+  ],
+  "advisor-login.png": [
+    2880,
+    2000
+  ],
+  "advisor-onboarding.png": [
+    2880,
+    2000
   ]
 };
 const imageAssets = {
@@ -571,10 +610,6 @@ const imageAssets = {
     "preview": "danmei-survey.jpg.webp",
     "full": "danmei-survey.jpg"
   },
-  "forest-strategy.jpg": {
-    "preview": "forest-strategy.jpg.webp",
-    "full": "forest-strategy.jpg"
-  },
   "game-survey.jpg": {
     "preview": "game-survey.jpg.webp",
     "full": "game-survey.jpg"
@@ -582,10 +617,6 @@ const imageAssets = {
   "light-poster.png": {
     "preview": "light-poster.png.webp",
     "full": "light-poster.png"
-  },
-  "loreal-concept.jpg": {
-    "preview": "loreal-concept.jpg.webp",
-    "full": "loreal-concept.jpg"
   },
   "me-illu.jpg": {
     "preview": "me-illu.jpg.webp",
@@ -623,14 +654,6 @@ const imageAssets = {
     "preview": "ops-ppt-danmei.png.webp",
     "full": "ops-ppt-danmei.png"
   },
-  "p11-01.jpg": {
-    "preview": "p11-01.jpg.webp",
-    "full": "p11-01.jpg"
-  },
-  "p11-02.jpg": {
-    "preview": "p11-02.jpg.webp",
-    "full": "p11-02.jpg"
-  },
   "p2-01.jpg": {
     "preview": "p2-01.jpg.webp",
     "full": "p2-01.jpg"
@@ -643,30 +666,6 @@ const imageAssets = {
     "preview": "p2-script.png.webp",
     "full": "p2-script.png"
   },
-  "p3-01.jpg": {
-    "preview": "p3-01.jpg.webp",
-    "full": "p3-01.jpg"
-  },
-  "p3-03.jpg": {
-    "preview": "p3-03.jpg.webp",
-    "full": "p3-03.jpg"
-  },
-  "p4-01.png": {
-    "preview": "p4-01.png.webp",
-    "full": "p4-01.png"
-  },
-  "p4-02.png": {
-    "preview": "p4-02.png.webp",
-    "full": "p4-02.png"
-  },
-  "p4-03.jpg": {
-    "preview": "p4-03.jpg.webp",
-    "full": "p4-03.jpg"
-  },
-  "p4-04.jpg": {
-    "preview": "p4-04.jpg",
-    "full": "p4-04.jpg"
-  },
   "star-competitor-excerpt.png": {
     "preview": "star-competitor-excerpt.png.webp",
     "full": "star-competitor-excerpt.png"
@@ -678,6 +677,38 @@ const imageAssets = {
   "star-report-template.png": {
     "preview": "star-report-template.png.webp",
     "full": "star-report-template.png"
+  },
+  "advisor-architecture.png": {
+    "preview": "advisor-architecture.webp",
+    "full": "advisor-architecture.png"
+  },
+  "advisor-decision.png": {
+    "preview": "advisor-decision.webp",
+    "full": "advisor-decision.png"
+  },
+  "advisor-trace.png": {
+    "preview": "advisor-trace.webp",
+    "full": "advisor-trace.png"
+  },
+  "advisor-recompute.png": {
+    "preview": "advisor-recompute.webp",
+    "full": "advisor-recompute.png"
+  },
+  "advisor-confirm.png": {
+    "preview": "advisor-confirm.webp",
+    "full": "advisor-confirm.png"
+  },
+  "advisor-outline.png": {
+    "preview": "advisor-outline.webp",
+    "full": "advisor-outline.png"
+  },
+  "advisor-login.png": {
+    "preview": "advisor-login.webp",
+    "full": "advisor-login.png"
+  },
+  "advisor-onboarding.png": {
+    "preview": "advisor-onboarding.webp",
+    "full": "advisor-onboarding.png"
   }
 };
 function assetURL(file, full = false) {
@@ -782,27 +813,12 @@ const cases = {
     metrics: [['17 万余元','竞赛期间产品订购收入'],['H5','订购同步与权益兑换功能上线']],
     review: true
   },
-  mail: {
-    title: 'MailVerse', year: '2025.04—07', role: '商业组负责人',
-    type: '中国国际大学生创新创业大赛东南亚赛区 · 团队项目',
-    summary: '为东南亚办公场景规划智能邮件工具。',
-    tags: ['问卷排序','功能优先级','PRD','风险评估'],
-    hero: ['p4-01.png','团队原型的统一收件箱'],
-    context: ['从多账户办公里找高频问题','把问卷反馈对应到收件、写信和日常使用三个环节。收件时最值得解决的是跨账户查找和辨别轻重缓急，写信时关注语义表达与纠错。飞书和钉钉的协作体验作为流程参考。'],
-    approach: ['先做统一收件与写信辅助','在统一收件箱里用智能分级缩小优先查看范围，同时保留回查入口，避免分错级时漏看。把语义纠错嵌入写信流程，让用户逐条接受或拒绝。轻量陪伴留到后续评估。'],
-    evidence: [['p4-03.jpg','传统邮件的使用痛点'],['p4-02.png','团队原型的写信建议与纠错']],
-    outcome: ['形成产品与商业交付物','输出 PRD 雏形和风险评估策划，参与商业计划书与路演答辩准备。复盘时优先验证邮件处理效率，再评估轻量化陪伴的必要性。'],
-
-  },
-  loreal: {
-    title: '三合一男士造型喷雾', year: '2025',
-    type: '欧莱雅 Brandstorm 2025 · 团队产品概念',
-    summary: '把头皮检测、配方匹配和造型指导串成一次使用流程。',
-    tags: ['需求优先级','硬件概念','AR 体验'],
-    hero: ['loreal-concept.jpg','产品与手机端概念图'],
-    context: ['用户在造型前要做两次判断','第一步是判断头皮和发质需要什么，第二步是判断某个发型做出来是否合适。项目把前者作为核心需求，将 AR 发型预览放在造型决策环节，社区分享与语音交互列为可延伸功能。'],
-    approach: ['喷头检测，手机解释，芯体承接配方','概念方案将红外检测放在喷嘴端，由 App 展示头皮状态并推荐配方。用户可以用 AR 预览发型，再用适配的芯体完成造型。可更换芯体配合回收兑换，给后续调整配方和复购留下入口。'],
-    outcome: ['交付参赛概念提案','提案说明了从检测、推荐到造型的产品流程，并将快节奏的日常定型与查看完整报告、试发型等手机场景分别设计。']
+  bubble: {
+    title: 'Bubble 学词功能方案',
+    type: 'QQ 音乐 Bubble · 产品功能方案',
+    summary: '在艺人会话里点词查本句义、听发音，把有用的表达存进词本再复习。',
+    tags: ['交互原型','韩语 / 日语 / 英语','PRD'],
+    interactiveDemo: true
   },
   danmei: {
     title: '知她计划', year: '2026.06', role: '策划案第一作者',
@@ -825,28 +841,25 @@ const cases = {
     flavors: [['青瓜雪梨','小青松'],['苹果红枣枸杞','大好苹'],['莓果','莓关系']],
     outcome: ['产品赛道 TOP 150','三款口味与命名作为产品概念提交竞赛。']
   },
-  forest: {
-    title: '她说，好自在', year: '2025.11—2026.01', role: '品牌赛道负责人',
-    type: '元气森林宇宙大赛 · 妇女节整合营销提案',
-    summary: '用播客、短片和快闪表达「阅己，悦己」。',
-    tags: ['人群分层','整合传播','体验策划'],
-    hero: ['p3-01.jpg','祝你拥有「她说，好自在」的一天'],
-    context: ['共同的压力，不同的生活处境','从成长焦虑、多重身份与重新定义自己三个方向切入，围绕高压生活中的放松与自我关怀设计议题。'],
-    approach: ['分龄选题，对应同一个喝水时刻','年轻人围绕成长焦虑，中段人群围绕多重身份，熟龄人群围绕重新定义自己。线上用播客和短片让观众先遇到熟悉的处境，线下从脱口秀过渡到自由开麦棚，让参与者讲自己的故事，再用故事墙留存可继续传播的内容。','饮品出现在想停一下、松口气的时刻，让「阅己，悦己」有具体的饮用场景。'],
-    evidence: [['forest-strategy.jpg','分龄内容与线下体验'],['p3-03.jpg','执行周期与内容联动']],
-    outcome: ['品牌赛道 TOP 30','提案完成了活动触点、传播节奏与效果评估设计。图示为提案原稿。'],
-
-  },
-  aigc: {
-    title: '同擎出发，共赴新程', type: '突破润滑油经销商伙伴大会 · AIGC 海报小赛',
-    summary: '把品牌标志变成赛车发车门。',
-    tags: ['AIGC','主视觉','B2B 品牌表达'],
-    hero: ['p11-01.jpg','大会主视觉 KV'], heroClass: 'poster',
-    context: ['把合作主题转成一个画面','围绕大会 Brief，将渠道合作与共同前进的主题转译为容易辨识的赛车起跑场景。'],
-    approach: ['从出图到修正透视与标题','通过多轮出图调整前景产品的透视、尺寸与光影，并参考标题效果优化字号、对比度和视觉层级。'],
-    evidence: [['p11-02.jpg','第一轮视觉优化']],
-    outcome: ['完成大会主视觉方案','以发车门、并行车队和前景产品组图构成最终视觉。'],
-
+  advisor: {
+    title: '港校申请顾问',
+    type: '申请决策 Agent',
+    summary: '只够再申一个项目时，判断要不要加申、首选哪个、为什么，以及什么变化会改判。',
+    tags: ['模型自主调用工具','五维约束复算','带来源的证据','写入前确认'],
+    description: '面向从文社科本科跨申香港大学、香港中文大学和香港科技大学泛商科授课型硕士的申请者。每轮回答给出决定性依据、最大反对理由和改判条件。只有缺失信息足以影响结论时，顾问才追问。',
+    metrics: [['9 个','顾问可调用工具'],['25 个','港校硕士项目'],['10 条','带链接的公开案例'],['80 项','项目自动化测试']],
+    architecture: ['advisor-architecture.png','一个顾问模型、九个工具和一层数据支撑同一套决策循环。'],
+    decision: ['advisor-decision.png','初始预算为 45 万港元时，顾问给出加申建议、首选、最大反对理由和改判条件。'],
+    workflow: [
+      ['advisor-trace.png','展开五步工具轨迹，可查看实际查询步骤并沿官方链接复核。'],
+      ['advisor-recompute.png','预算降至 30 万港元后，建议转为先补条件，变化卡逐项标出失效与仍成立的理由。'],
+      ['advisor-confirm.png','加入申请清单先显示待确认卡，申请者点击确认后才写入。'],
+      ['advisor-outline.png','文书提纲依次核对文种、题目、字数和已确认经历。']
+    ],
+    onboarding: [
+      ['advisor-login.png','登录页提供短信登录与本机体验入口，体验模式按手机号分区保存。'],
+      ['advisor-onboarding.png','四步首次引导让申请者了解顾问的证据、改判和确认流程。']
+    ]
   },
   vivo: {
     title: '把退改写成审核标准', year: '2026.02—05', role: 'OS 产品运营',
@@ -880,19 +893,18 @@ const experience = [
   ['2026.05 — 2026.08','广东省人工智能产业协会 · 项目运营','跟进约 80 套试卷的修订与复查，把重复问题补进下一轮检查项。'],
   ['2026.06','知她计划 · 全国大学生广告艺术大赛','策划案第一作者。用 124 份有效问卷重新判断消费者关心的因素。'],
   ['2026.02 — 2026.05','vivo · OS 产品运营','审核主题设计稿，沉淀反馈标准，并跟进专题配置、发布与月度复盘。'],
-  ['2025.11 — 2026.01','元气森林宇宙大赛 · 双赛道负责人','负责「轻一下」产品概念和「她说，好自在」整合营销提案，分别获产品赛道 TOP 150 与品牌赛道 TOP 30。'],
+  ['2025.11 — 2026.01','元气森林宇宙大赛 · 产品赛道负责人','负责「轻一下」产品概念，获产品赛道 TOP 150。'],
   ['2024.10 — 2025.12','《禁赌风云》· 项目负责人','带领 5 人团队把清末民国广东禁赌法律史做成可试玩的文字游戏。'],
-  ['2025.04 — 2025.07','MailVerse · 商业组负责人','根据问卷排序规划邮件分级、语义纠错等功能，交付 PRD 雏形和风险评估。'],
   ['2023.09 — 预计 2027.06','中山大学 · 历史学','本科在读。']
 ];
 const palette = ['#FFCF3A','#A3D85B','#FF8B4A','#6CC3F2','#F7A2C5','#B39BF6','#4CD3B6','#FF7D74'];
 const sections = [
   {name:'关于我',english:'About',mark:'ABOUT',notes:['中大历史学','港中大商学院录取','AI 产品运营','用户研究与数据分析'],render:renderAbout},
   {name:'叙事设计',english:'Narrative Design',mark:'NARRATIVE',previews:['p2-04.jpg'],notes:['三视角','Ren’Py'],work:['game']},
-  {name:'AI 产品',english:'AI Product',mark:'AI PRODUCT',previews:['star-competitor-excerpt.png'],notes:['权益上线','竞品分析','数据通报'],work:['star']},
-  {name:'需求规划',english:'Product Planning',mark:'PLANNING',previews:['p4-04.jpg'],notes:['功能优先级','产品原型'],work:['mail','loreal']},
-  {name:'消费研究',english:'Consumer Research',mark:'RESEARCH',notes:['124 份问卷','产品定位'],work:['danmei','light']},
-  {name:'品牌表达',english:'Brand Expression',mark:'BRAND',notes:['整合营销','AIGC 主视觉'],work:['forest','aigc']},
+  {name:'产品运营',english:'Product Operations',mark:'PRODUCT OPS',previews:['star-competitor-excerpt.png'],notes:['权益上线','竞品分析','数据通报'],work:['star']},
+  {name:'产品设计',english:'Product Design',mark:'DESIGN',notes:['Bubble 学词','可交互原型','产品需求文档'],work:['bubble']},
+  {name:'用户研究',english:'User Research',mark:'RESEARCH',notes:['124 份问卷','产品定位'],work:['danmei','light']},
+  {name:'Agent 搭建',english:'Agent Development',mark:'AGENT',notes:['港校申请顾问','工具调用','证据复算'],work:['advisor']},
   {name:'内容运营',english:'Content Operations',mark:'CONTENT OPS',notes:['选题排期','审核发布','数据复盘'],work:['vivo','campus'],references:renderOpsReferences},
   {name:'联系我',english:'Contact',mark:'CONTACT',notes:['电话','微信','邮箱'],render:renderContact}
 ];
@@ -930,7 +942,7 @@ function renderAbout() {
     '<section class="block"><h3>项目数据</h3>' + metrics([
       ['124 份','知她计划 · 有效消费者问卷'],
       ['82%','知她计划 · 该问卷中将「强效与低副作用」列为首要顾虑的受访者'],
-      ['TOP 30','元气森林宇宙大赛 · 品牌赛道'],
+      ['TOP 150','元气森林宇宙大赛 · 产品赛道'],
       ['3 条','禁赌风云 · 剧本档案中的角色视角']
     ]) + '</section><section class="block"><h3>经历</h3>' + timeline() + '</section>';
 }
@@ -945,6 +957,7 @@ function gallery(items) {
   return '<div class="image-grid evidence-grid">' + items.map(([file,caption]) => figure(file,caption,{preview:true})).join('') + '</div>';
 }
 function renderProject(project,key) {
+  if (key === 'advisor') return renderAdvisorProject(project);
   const flavorCards = project.flavors ? '<ul class="flavors">' + project.flavors.map(([flavor,name]) =>
     '<li><strong>' + escapeHTML(name) + '</strong><span>' + escapeHTML(flavor) + '</span></li>').join('') + '</ul>' : '';
   const script = project.code ? '<details class="source-code"><summary>查看原始脚本节选</summary><pre tabindex="0" aria-label="月底状态判定与工人线选项"><code>' +
@@ -959,8 +972,61 @@ function renderProject(project,key) {
     projectPart('01 / CONTEXT · 背景',project.context) +
     projectPart('02 / APPROACH · 做法',project.approach,flavorCards + gallery(project.evidence) + script) +
     projectPart('03 / OUTCOME · 结果',project.outcome,project.metrics ? metrics(project.metrics) : '') +
+    (project.interactiveDemo ? renderBubbleProject() : '') +
     (project.gameResearch ? renderGameResearch() : '') +
     (project.review ? renderDataReport() + renderReview() : '') + '</section>';
+}
+function renderAdvisorProject(project) {
+  return '<section class="case-study agent-case" aria-labelledby="project-advisor">' +
+    '<header><p class="kicker">' + escapeHTML(project.type) + '</p>' +
+    '<h3 id="project-advisor">' + escapeHTML(project.title) + '</h3>' +
+    '<p class="lede project-lede">' + escapeHTML(project.summary) + '</p>' +
+    '<p>' + escapeHTML(project.description) + '</p>' + pills(project.tags) + '</header>' +
+    '<section class="project-part agent-section" id="advisor-architecture"><h4>一个顾问模型、九个工具和一层数据</h4>' +
+    '<p>模型决定下一步、调用工具，再读回原始结果，决定继续查证还是作答。Streamlit 单机版最多 12 步，网页版最多 6 轮。</p>' +
+    figure(...project.architecture,{className:'agent-wide'}) +
+    '</section>' +
+    '<section class="project-part agent-section" id="advisor-walkthrough"><h4>验收题｜传播学转产品经理，只够再申一个</h4>' +
+    '<p>申请者已经有一份可接受的 offer。固定验收题先验证顾问能否给出加申建议，再改一次预算，检查决策依据是否随条件变化。以下流程截图来自规则引擎驱动的体验模式。</p>' +
+    figure(...project.decision,{className:'agent-wide agent-decision'}) +
+    gallery(project.workflow) +
+    '</section>' +
+    '<section class="project-part agent-section" id="advisor-models"><h4>模型接入与验证</h4>' +
+    '<dl class="agent-models">' +
+    '<div><dt>Streamlit 单机版</dt><dd>通过 OpenAI 兼容协议接入腾讯云 TokenHub <code>hy4-flash</code>。连接自检通过，固定验收题实测 4 步、15 次工具调用。</dd></div>' +
+    '<div><dt>多用户网页版</dt><dd>静态前端使用云端免密钥调用，从目录动态选择可用、免费且支持工具调用的模型。目录核对时为 <code>hy4flash-free</code>，真实模型请求待发布后实测。</dd></div>' +
+    '<div><dt>体验与离线模式</dt><dd>内置规则引擎调用同一组工具，并明确标识规则生成的回答。项目已完成浏览器端到端验证。</dd></div>' +
+    '</dl>' +
+    '<p class="agent-validation">固定主验收题覆盖五条判断标准，项目回归记录包含 80 项通过的自动化测试。</p>' +
+    metrics(project.metrics) +
+    '</section>' +
+    '<section class="project-part agent-section" aria-labelledby="advisor-engineering"><h4 id="advisor-engineering">工程设计</h4>' +
+    '<details class="agent-detail"><summary>工具、证据与持续复算</summary>' +
+    '<p>六个读取工具处理档案、项目库、官方字段、公开案例、已确认经历和申请进度。两个工具负责五维约束复算与文书提纲。<code>propose_action</code> 生成待确认动作卡，由用户确认后写入。</p>' +
+    '<p>预算、语言、量化、方向和轮次各自记录判断。每个字段带来源、核查时间和证据状态，包括官网原文、第三方汇总、人工整理、未收录。官网页面未写明的字段保留缺口，学费、轮次、课程和文书字数均以工具返回证据为准。匹配分衡量项目适配，公开案例用于理解背景与路径。</p>' +
+    '<p>临时条件只作用于本轮。每轮保存决策假设与五维判断，供下一轮逐项比较理由和首选变化。加入申请清单和生成任务都经过同一确认流程。</p></details>' +
+    '<details class="agent-detail"><summary>模型选型、长输出与故障降级</summary>' +
+    '<p>选型优先考虑 function calling、中文长文本推理、输出长度和反复验收的成本。单机版通过 <code>LLM_BASE_URL</code> 和 <code>LLM_MODEL</code> 配置服务商。</p>' +
+    '<p>一轮完整回答实测约 7,635 token，早期 2,000 token 上限曾导致查证后缺失结论。现将上限调到 12,000，并为模型空回复保留收尾流程。</p>' +
+    '<p>工具异常返回结构化错误，顾问可继续处理剩余证据。网关拒绝工具调用时，本地先完成核实和复算，将证据包交给模型解释，并标注所用模式。</p></details>' +
+    '<details class="agent-detail"><summary>登录、数据隔离与新手引导</summary>' +
+    '<p>单机版用 SQLite 保存档案、经历、对话和任务。网页版手机号登录后，档案与对话由两张云端表的行级安全策略按账号隔离，策略使用 <code>owner_id = auth.uid()</code> 获取身份。</p>' +
+    '<p>体验模式在同一浏览器中按手机号分区保存，演示过程在本机完成。网页版提供六页导航及四步首次引导。</p>' +
+    gallery(project.onboarding) +
+    '</details></section></section>';
+}
+function renderBubbleProject() {
+  return '<section class="project-part bubble-materials" aria-label="Bubble 项目材料">' +
+    '<details class="bubble-panel" id="bubble-demo"><summary>体验 Bubble Demo</summary>' +
+    '<div class="bubble-panel-body"><div class="bubble-panel-tools">' +
+    '<p>选一种语言，点聊天里的词，再试试加入词本。</p>' +
+    '<a class="contact-action" href="bubble-demo.html" target="_blank" rel="noopener">在新标签页体验</a></div>' +
+    '<p class="bubble-loading" role="status" hidden>正在载入 Bubble Demo…</p>' +
+    '<iframe class="bubble-demo-frame" data-src="bubble-demo.html" title="Bubble 学词交互 Demo"></iframe></div>' +
+    '</details>' +
+    '<details class="bubble-panel" id="bubble-prd"><summary>翻阅产品需求文档（PRD）</summary>' +
+    '<div class="bubble-panel-body"><iframe class="bubble-prd-frame" data-src="bubble-prd.html" title="Bubble 学词产品需求文档"></iframe></div>' +
+    '</details></section>';
 }
 function renderGameResearch() {
   return '<section class="project-part review-block" aria-labelledby="game-research">' +
@@ -1013,6 +1079,8 @@ function renderCapability(section) {
   const links = projects.length > 1 ? projects.map((project,i) =>
     '<a href="#project-' + section.work[i] + '">' + escapeHTML(project.title) + ' ↓</a>') : [];
   if (projects[0].review) links.push('<a href="#data-report">数据通报 ↓</a>', '<a href="#review-title">竞品分析 ↓</a>');
+  if (section.work.includes('advisor')) links.push('<a href="#advisor-architecture">技术架构</a>', '<a href="#advisor-walkthrough">验收流程</a>', '<a href="#advisor-models">模型与验证</a>');
+  if (projects[0].interactiveDemo) links.push('<a href="#bubble-demo">体验 Demo</a>', '<a href="#bubble-prd">翻阅 PRD</a>');
   if (projects[0].gameResearch) links.push('<a href="#game-research">试玩调研 ↓</a>');
   if (section.references) links.push('<a href="#ops-reference-intro">内容设计作品 ↓</a>');
   return '<header class="capability-head"><p class="kicker">' + section.english + '</p><h2>' + section.name + '</h2>' +
@@ -1124,6 +1192,7 @@ const sheets = sections.map((section,i) => {
   shortcut.innerHTML = '<span aria-hidden="true"></span>' + section.name;
   quick.append(shortcut);
   const tab = hinge.querySelector('.tab');
+  if (section.mark === 'AGENT') tab.classList.add('agent-tab');
   return {hinge,rise:hinge.firstElementChild,sheet:hinge.querySelector('.sheet'),tab,corners:[...tab.children],shortcut,y:0,bend:0};
 });
 const pleats = [...folder.querySelectorAll('.pleat')];
@@ -1510,6 +1579,24 @@ function markCopied(button) {
   copyTimers.set(button,setTimeout(() => { button.textContent = button.dataset.copyText; },1800));
 }
 const copyTimers = new WeakMap();
+readerDialog.addEventListener('toggle', event => {
+  const panel = event.target;
+  if (!panel.matches('.bubble-panel')) return;
+  const frame = panel.querySelector('iframe');
+  const loading = panel.querySelector('.bubble-loading');
+  if (panel.open && !frame.hasAttribute('src')) {
+    if (loading) {
+      loading.hidden = false;
+      frame.onload = () => { loading.hidden = true; };
+    }
+    frame.src = frame.dataset.src;
+  }
+  if (!panel.open && loading) {
+    frame.onload = null;
+    frame.removeAttribute('src');
+    loading.hidden = true;
+  }
+}, true);
 readerDialog.addEventListener('click',event => {
   const direction = event.target.closest('[data-turn]');
   const photo = event.target.closest('[data-photo]');
@@ -1519,8 +1606,13 @@ readerDialog.addEventListener('click',event => {
     event.preventDefault();
     const destination = $(local.getAttribute('href').slice(1));
     if (destination) {
-      destination.tabIndex = -1;
-      destination.focus({preventScroll:true});
+      if (destination.matches('details.bubble-panel')) {
+        destination.open = true;
+        destination.querySelector('summary').focus({preventScroll:true});
+      } else {
+        destination.tabIndex = -1;
+        destination.focus({preventScroll:true});
+      }
       destination.scrollIntoView({block:'start'});
     }
   } else if (direction) turn(Number(direction.dataset.turn));
